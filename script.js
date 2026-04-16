@@ -11,6 +11,7 @@ function draw() {
   board.innerHTML = '';
   drawSnake();
   drawFood();
+  updateScore();
 }
 
 /**
@@ -38,7 +39,8 @@ draw();
  */
 const instructionText = document.getElementById('instruction-text');
 const logo = document.getElementById('logo');
-
+const score = document.getElementById('score');
+const highScoreText = document.getElementById('highScore');
 /**
  * Định nghĩa biến cho kích thước của grid
  */
@@ -48,6 +50,8 @@ const gridSize = 20;
  * Định nghĩa biến cho thức ăn
  */
 let food = generateFood();
+let snake = [{ x: 10, y: 10 }]; 
+let highScore = 0;
 /**
  * Biến quản lý tốc độ và vòng lặp game (Task #6)
  */
@@ -119,7 +123,7 @@ function logicAnMoi(head) {
     gameInterval = setInterval(() => {
       // Gọi các hàm di chuyển, kiểm tra va chạm và vẽ lại game
       // move(); 
-      // checkCollision();
+      checkCollision();
       draw();
     }, gameSpeedDelay);
   } else {
@@ -134,7 +138,7 @@ function startGame() {
   logo.style.display = 'none';
   gameInterval = setInterval(() => {
     // move();  // Tạm ẩn chờ nhóm gộp code
-    // checkCollision(); // Tạm ẩn chờ nhóm gộp code
+    checkCollision(); // Tạm ẩn chờ nhóm gộp code
     draw();
   }, gameSpeedDelay);
 }
@@ -166,3 +170,52 @@ function handleKeyPress(event) {
   }
 }
 document.addEventListener('keydown', handleKeyPress);
+// Kiểm tra va chạm (tông tường hoặc cắn đuôi)
+function checkCollision() {
+  const head = snake[0];
+
+  if (head.x < 1 || head.x > gridSize || head.y < 1 || head.y > gridSize) {
+    resetGame();
+  }
+
+  for (let i = 1; i < snake.length; i++) {
+    if (head.x === snake[i].x && head.y === snake[i].y) {
+      resetGame();
+    }
+  }
+}
+
+// Làm mới lại toàn bộ game khi chết
+function resetGame() {
+  updateHighScore();
+  stopGame();
+  snake = [{ x: 10, y: 10 }];
+  food = generateFood();
+  direction = 'right';
+  gameSpeedDelay = 200;
+  updateScore();
+}
+
+// Cập nhật điểm số hiện tại
+function updateScore() {
+  const currentScore = snake.length - 1;
+  score.textContent = currentScore.toString().padStart(3, '0');
+}
+
+// Dừng vòng lặp game và hiện lại màn hình chờ
+function stopGame() {
+  clearInterval(gameInterval);
+  gameStarted = false;
+  instructionText.style.display = 'block';
+  logo.style.display = 'block';
+}
+
+// Cập nhật điểm cao kỷ lục
+function updateHighScore() {
+  const currentScore = snake.length - 1;
+  if (currentScore > highScore) {
+    highScore = currentScore;
+    highScoreText.textContent = highScore.toString().padStart(3, '0');
+  }
+  highScoreText.style.display = 'block';
+}
