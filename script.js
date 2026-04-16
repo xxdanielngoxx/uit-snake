@@ -48,7 +48,11 @@ const gridSize = 20;
  * Định nghĩa biến cho thức ăn
  */
 let food = generateFood();
-
+/**
+ * Biến quản lý tốc độ và vòng lặp game (Task #6)
+ */
+let gameInterval;
+let gameSpeedDelay = 200;
 /**
  * Tạo thức ăn ngẫu nhiên
  */
@@ -85,3 +89,40 @@ function drawFood() {
  */
 instructionText.style.display = 'none';
 logo.style.display = 'none';
+/**
+ * Hàm tăng tốc độ game khi ăn mồi thành công (Task #6)
+ */
+function increaseSpeed() {
+  if (gameSpeedDelay > 150) {
+    gameSpeedDelay -= 5;
+  } else if (gameSpeedDelay > 100) {
+    gameSpeedDelay -= 3;
+  } else if (gameSpeedDelay > 50) {
+    gameSpeedDelay -= 2;
+  } else if (gameSpeedDelay > 25) {
+    gameSpeedDelay -= 1;
+  }
+}
+/**
+ * Đoạn code xử lý logic ĂN MỒI THÀNH CÔNG (Task #6)
+ * LƯU Ý: Đoạn này sau này sẽ được ghép vào bên trong hàm move() của rắn
+ */
+function logicAnMoi(head) {
+  // Nếu tọa độ đầu rắn trùng với tọa độ thức ăn
+  if (head.x === food.x && head.y === food.y) {
+    food = generateFood(); // 1. Sinh ra thức ăn mới
+    increaseSpeed();       // 2. Tăng tốc độ game
+    
+    // 3. Cập nhật lại vòng lặp game với tốc độ mới
+    clearInterval(gameInterval); 
+    gameInterval = setInterval(() => {
+      // Gọi các hàm di chuyển, kiểm tra va chạm và vẽ lại game
+      // move(); 
+      // checkCollision();
+      draw();
+    }, gameSpeedDelay);
+  } else {
+    // Nếu không ăn mồi, cắt đuôi để rắn di chuyển tới (không dài ra)
+    snake.pop(); 
+  }
+}
