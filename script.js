@@ -53,6 +53,11 @@ let food = generateFood();
  */
 let gameInterval;
 let gameSpeedDelay = 200;
+let gameStarted = false;
+/**
+ * Biến lưu trữ hướng di chuyển của rắn (Task #8)
+ */
+let direction = 'right'; // Mặc định vô game là đi sang phải
 /**
  * Tạo thức ăn ngẫu nhiên
  */
@@ -84,11 +89,7 @@ function drawFood() {
     board.appendChild(foodElement);
 };
 
-/**
- * Tạm ẩn màn hình start game
- */
-instructionText.style.display = 'none';
-logo.style.display = 'none';
+
 /**
  * Hàm tăng tốc độ game khi ăn mồi thành công (Task #6)
  */
@@ -126,3 +127,42 @@ function logicAnMoi(head) {
     snake.pop(); 
   }
 }
+// Start game function
+function startGame() {
+  gameStarted = true; // Keep track of a running game
+  instructionText.style.display = 'none';
+  logo.style.display = 'none';
+  gameInterval = setInterval(() => {
+    // move();  // Tạm ẩn chờ nhóm gộp code
+    // checkCollision(); // Tạm ẩn chờ nhóm gộp code
+    draw();
+  }, gameSpeedDelay);
+}
+// Keypress event listener
+// Keypress event listener (Cập nhật thêm điều khiển mũi tên - Task #8)
+function handleKeyPress(event) {
+  // Nếu game chưa bắt đầu và người chơi bấm phím Space -> Bắt đầu game
+  if (
+    (!gameStarted && event.code === 'Space') ||
+    (!gameStarted && event.key === ' ')
+  ) {
+    startGame();
+  } else {
+    // Nếu game ĐANG CHẠY, lắng nghe 4 phím mũi tên để đổi hướng rắn
+    switch (event.key) {
+      case 'ArrowUp':
+        direction = 'up';
+        break;
+      case 'ArrowDown':
+        direction = 'down';
+        break;
+      case 'ArrowLeft':
+        direction = 'left';
+        break;
+      case 'ArrowRight':
+        direction = 'right';
+        break;
+    }
+  }
+}
+document.addEventListener('keydown', handleKeyPress);
