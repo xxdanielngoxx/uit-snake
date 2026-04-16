@@ -78,3 +78,7 @@ body,
 #logo {
   position: absolute;
 }
+.food {
+  background-color: #dedede;
+  border: #999 5px solid;
+}
