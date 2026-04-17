@@ -3,6 +3,21 @@
  */
 const board = document.getElementById('game-board');
 
+/**
+ * Truy suất các phần tử khác từ HTML để sử dụng trong game, bao gồm:
+ * - instructionText: phần tử chứa hướng dẫn chơi game
+ * - logo: phần tử chứa logo của game
+ */
+const instructionText = document.getElementById('instruction-text');
+const logo = document.getElementById('logo');
+
+/**
+ * Định nghĩa biến cho rắn
+ * Ở đây chúng ta sẽ lưu trữ vị trí của rắn dưới dạng một mảng các đối tượng, 
+ * mỗi đối tượng có thuộc tính x và y đại diện cho vị trí của một đoạn của rắn trên lưới. 
+ * Ban đầu, rắn sẽ bắt đầu ở vị trí (10, 10) trên lưới.
+ */
+let snake = [{ x: 10, y: 10 }];
 
 /**
  * Vẽ chương trình
@@ -17,7 +32,24 @@ function draw() {
  * Vẽ con rắn
  */
 function drawSnake() {
-    console.log('Viết logic để vẽ con rắn ở đây');
+    snake.forEach((segment) => {
+    /**
+     * Tạo snake element
+     */    
+    const snakeElement = document.createElement('div');
+    snakeElement.className = 'snake';
+
+    /**
+     * Đặt vị trí của snake element dựa trên tọa độ x và y
+     */
+    snakeElement.style.gridColumn = segment.x;
+    snakeElement.style.gridRow = segment.y;
+
+    /**
+     * Thêm snake element vào board
+     */
+    board.appendChild(snakeElement);
+  });
 };
 
 /**
@@ -30,7 +62,15 @@ function drawFood() {
 /**
  * ----- Test, debug ở đây -----
  */
+
+/**
+ * Tạm ẩn màn hình start game
+ */
+instructionText.style.display = 'none';
+logo.style.display = 'none';
+
 draw();
+
 /**
  * Truy suất các phần tử khác từ HTML để sử dụng trong game, bao gồm:
  * - instructionText: phần tử chứa hướng dẫn chơi game
