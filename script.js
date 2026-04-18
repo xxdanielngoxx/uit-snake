@@ -12,6 +12,16 @@ const instructionText = document.getElementById('instruction-text');
 const logo = document.getElementById('logo');
 
 /**
+ * Truy suất phần tử score từ HTML để hiển thị điểm số hiện tại của người chơi.
+ */
+const score = document.getElementById('score');
+
+/**
+ * Truy suất phần tử highScoreText từ HTML để hiển thị điểm số cao nhất của người chơi.
+ */
+const highScoreText = document.getElementById('highScore');
+
+/**
  * Định nghĩa biến cho kích thước của grid
  */
 const gridSize = 20;
@@ -45,12 +55,18 @@ let gameInterval;
 let gameSpeedDelay = 200;
 
 /**
+ * Biến lưu trữ điểm số cao nhất của người chơi, ban đầu là 0
+ */
+let highScore = 0;
+
+/**
  * Vẽ chương trình
  */
 function draw() {
   board.innerHTML = '';
   drawSnake();
   drawFood();
+  updateScore();
 }
 
 /**
@@ -113,6 +129,21 @@ function drawFood() {
 };
 
 /**
+ * Tăng tốc độ của game khi rắn ăn thức ăn
+ */
+function increaseSpeed() {
+  if (gameSpeedDelay < 150) {
+    gameSpeedDelay -= 5;
+  } else if (gameSpeedDelay < 100) {
+    gameSpeedDelay -= 3;
+  } else if (gameSpeedDelay < 50) {
+    gameSpeedDelay -= 2;
+  } else if (gameSpeedDelay < 25) {
+    gameSpeedDelay -= 1;
+  }
+}
+
+/**
  * Logic di chuyển của rắn
  */
 function moveSnake() {
@@ -120,10 +151,120 @@ function moveSnake() {
 }
 
 /**
+ * Cập nhật điểm số và high score khi rắn ăn thức ăn hoặc khi game kết thúc
+ */
+function updateHighScore() {
+  /**
+   * Điểm số hiện tại được tính bằng độ dài của rắn trừ đi 1 (vì đoạn đầu tiên của rắn không được tính vào điểm số).
+   */
+  const currentScore = snake.length - 1;
+
+  /**
+   * Nếu điểm số hiện tại lớn hơn high score, chúng ta sẽ cập nhật high score và hiển thị nó trên giao diện người dùng. High score sẽ được hiển thị dưới dạng một chuỗi có 3 chữ số, với các số 0 được thêm vào đầu nếu cần thiết để đảm bảo rằng nó luôn có 3 chữ số.
+   */
+  if (currentScore > highScore) {
+    highScore = currentScore;
+    highScoreText.textContent = highScore.toString().padStart(3, '0');
+  }
+
+  /**
+   * Khi cập nhật điểm số và high score, chúng ta sẽ hiển thị phần tử highScoreText để người chơi có thể thấy điểm số hiện tại và high score của mình.
+   */
+  highScoreText.style.display = 'block';
+}
+
+/**
+ * Hàm dừng game khi rắn va chạm với tường hoặc chính nó
+ */
+function stopGame() {
+  /**
+   * Khi dừng game, chúng ta sẽ xóa interval của game để ngừng cập nhật trạng thái của game.
+   */
+  clearInterval(gameInterval);
+
+  /**
+   * Đặt biến gameStarted thành false để cho biết rằng game đã kết thúc.
+   */
+  gameStarted = false;
+
+  /**
+   * Khi game kết thúc, chúng ta sẽ hiển thị lại phần tử instructionText và logo để người chơi có thể bắt đầu lại game nếu muốn.
+   */
+  instructionText.style.display = 'block';
+  logo.style.display = 'block';
+}
+
+/**
+ * Hàm cập nhật điểm số hiển thị trên giao diện người dùng
+ */
+function updateScore() {
+  /**
+   * Điểm số hiện tại được tính bằng độ dài của rắn trừ đi 1 (vì đoạn đầu tiên của rắn không được tính vào điểm số).
+   */
+  const currentScore = snake.length - 1;
+
+  /**
+   * Cập nhật điểm số hiển thị trên giao diện người dùng bằng cách chuyển đổi điểm số thành một chuỗi có 3 chữ số, với các số 0 được thêm vào đầu nếu cần thiết để đảm bảo rằng nó luôn có 3 chữ số. Điểm số sẽ được hiển thị trong phần tử score.
+   */
+  score.textContent = currentScore.toString().padStart(3, '0');
+}
+
+/**
+ * Hàm reset game khi rắn va chạm với tường hoặc chính nó
+ */
+function resetGame() {
+  /**
+   * Khi reset game, chúng ta sẽ cập nhật điểm số và high score bằng cách gọi hàm updateHighScore() để đảm bảo rằng điểm số và high score được cập nhật chính xác trước khi game được reset lại.
+   * Điều này sẽ giúp người chơi theo dõi điểm số của mình và cố gắng vượt qua high score trong các lần chơi tiếp theo.
+   */
+  updateHighScore();
+
+  /**
+   * Khi reset game, chúng ta sẽ dừng game bằng cách gọi hàm stopGame() để ngừng cập nhật trạng thái của game và hiển thị lại phần tử instructionText và logo.
+   */
+  stopGame();
+
+  /**
+   * Khi reset game
+   * - Chúng ta sẽ đặt lại vị trí của rắn về vị trí ban đầu (10, 10)
+   * - Tạo một thức ăn mới, đặt lại hướng di chuyển về 'right'
+   * - Đặt lại tốc độ của game về giá trị ban đầu (200ms)
+   */
+  snake = [{ x: 10, y: 10 }];
+  food = generateFood();
+  direction = 'right';
+  gameSpeedDelay = 200;
+
+  /**
+   * Cập nhật điểm số hiển thị trên giao diện người dùng sau khi reset game để phản ánh điểm số mới (sẽ là 0 sau khi reset game). Điểm số sẽ được hiển thị trong phần tử score.
+   */
+  updateScore();
+}
+
+/**
  * Kiểm tra va chạm của rắn với tường hoặc chính nó
  */
 function checkCollision() {
-  console.log('Checking collision...');
+  /**
+   * Đầu tiên, chúng ta sẽ lấy vị trí của đầu rắn để kiểm tra va chạm.
+   */
+  const head = snake[0];
+
+  /**
+   * Kiểm tra va chạm với tường: Nếu đầu rắn vượt ra ngoài giới hạn của grid (x < 1, x > gridSize, y < 1, y > gridSize), chúng ta sẽ kết thúc game bằng cách gọi hàm resetGame().
+   */
+  if (head.x < 1 || head.x > gridSize || head.y < 1 || head.y > gridSize) {
+    resetGame();
+  }
+
+  /**
+   * Kiểm tra va chạm với chính nó: Chúng ta sẽ lặp qua tất cả các đoạn của rắn (bắt đầu từ đoạn thứ hai) và kiểm tra xem đầu rắn có trùng với bất kỳ đoạn nào khác của rắn hay không. Nếu có, chúng ta sẽ kết thúc game bằng cách gọi hàm resetGame().
+   */
+  for (let i = 1; i < snake.length; i++) {
+    if (head.x === snake[i].x && head.y === snake[i].y) {
+      resetGame();
+    }
+  }
 }
 
 function startGame() {
