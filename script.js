@@ -30,6 +30,21 @@ let snake = [{ x: 10, y: 10 }];
 let food = generateFood();
 
 /**
+ * Biến kiểm tra xem game đã bắt đầu chưa
+ */
+let gameStarted = false;
+
+/**
+ * Biến lưu trữ interval của game, sẽ được sử dụng để cập nhật trạng thái của game theo thời gian
+ */
+let gameInterval;
+
+/**
+ * Biến lưu trữ tốc độ của game, được sử dụng để xác định khoảng thời gian giữa các lần cập nhật trạng thái của game.
+ */
+let gameSpeedDelay = 200;
+
+/**
  * Vẽ chương trình
  */
 function draw() {
@@ -75,6 +90,10 @@ function generateFood() {
  * Vẽ thức ăn
  */
 function drawFood() {
+    if (startGame == false) {
+      return;
+    }
+
     /**
      * Tạo food element
      */
@@ -94,12 +113,95 @@ function drawFood() {
 };
 
 /**
- * Tạm ẩn màn hình start game
+ * Logic di chuyển của rắn
  */
-instructionText.style.display = 'none';
-logo.style.display = 'none';
+function moveSnake() {
+  console.log('Moving snake...');
+}
 
 /**
- * ----- Test, debug ở đây -----
+ * Kiểm tra va chạm của rắn với tường hoặc chính nó
  */
-draw();
+function checkCollision() {
+  console.log('Checking collision...');
+}
+
+function startGame() {
+  /**
+   * Khi bắt đầu game, chúng ta sẽ đặt biến gameStarted thành true để cho biết rằng game đã bắt đầu.
+   */
+  gameStarted = true;
+
+  /**
+   * Khi game bắt đầu, chúng ta sẽ ẩn phần tử instructionText và logo để làm sạch giao diện chơi game.
+   */
+  instructionText.style.display = 'none';
+  logo.style.display = 'none';
+
+  /**
+   * Sau đó, chúng ta sẽ thiết lập một interval để liên tục cập nhật trạng thái của game.
+   */
+  gameInterval = setInterval(() => {
+    
+    /**
+     * Trong mỗi lần cập nhật, chúng ta sẽ gọi hàm moveSnake để di chuyển rắn
+     */
+    moveSnake();
+
+    /**
+     * Sau khi di chuyển rắn, chúng ta sẽ kiểm tra va chạm bằng cách gọi hàm checkCollision. Nếu rắn va chạm với tường hoặc chính nó, chúng ta sẽ kết thúc game.
+     */
+    checkCollision();
+
+    /**
+     * Cuối cùng, chúng ta sẽ gọi hàm draw để vẽ lại trạng thái của game.
+     */
+    draw();
+  }, gameSpeedDelay);
+}
+
+
+/**
+ * Xử lý sự kiện nhấn phím
+ */
+function handleKeyPress(event) {
+
+  /**
+   * Nếu game đã bắt đầu, chúng ta sẽ kiểm tra phím nào được nhấn và cập nhật hướng di chuyển của rắn tương ứng.
+   */
+  if (startGame === true) {
+    switch (event.key) {
+      case 'ArrowUp':
+        direction = 'up';
+        break;
+      case 'ArrowDown':
+        direction = 'down';
+        break;
+      case 'ArrowLeft':
+        direction = 'left';
+        break;
+      case 'ArrowRight':
+        direction = 'right';
+        break;
+    }
+
+    return;
+  } else {
+    /**
+     * Nếu game chưa bắt đầu, chúng ta sẽ kiểm tra xem phím nhấn có phải là phím Space hay không.
+     */
+    if (event.code === 'Space' || event.key === ' ') {
+      startGame();
+    }
+  }
+}
+
+/**
+ * Hàm khởi tạo game, thiết lập sự kiện bàn phím để điều khiển rắn
+ */
+function init() {
+  document.addEventListener('keydown', handleKeyPress);
+}
+
+/** Initialize the game */
+init();
