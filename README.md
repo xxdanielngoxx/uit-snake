@@ -1,5 +1,16 @@
 # uit-snake
 
+## Bài tập snake game
+
+### Môn học: Kỹ năng nghề nghiệp
+
+### Giảng viên hướng dẫn: ThS. Nguyễn Văn Toàn
+
+### Thành viên nhóm
+- Ngô Đình Lộc (MSSV: 25730123, Email: 25730123@ms.uit.edu.vn)
+- Phạm Ngọc Tú Quyên (MSSV: 25730139, Email: 25730139@ms.uit.edu.vn)
+- Đỗ Cao Quỳnh Lan (MSSV: 25730121, Email: 25730121@ms.uit.edu.vn)
+
 ## Snake Game - High Level Requirements
 ### 1. Game Components (Hiển thị)
 
@@ -53,3 +64,23 @@ Không reset khi chết
 
 Start → Start Screen → Press 'space' button →  Playing → (Eat Food → +Score) 
        → (Collision → Game Over → Show Score/High Score → Restart?)
+
+## Công nghệ
+- HTML
+- CSS
+- Javascript
+
+## Hướng dẫn chạy chương trình ở môi trường local
+
+### Bước 1: Cài phần mềm VS Code để hỗ trợ việc phát triển
+https://code.visualstudio.com/download
+
+### Bước 2: Cài extension Live Server trên VS Code để chạy code
+
+<img src="./docs/images/live-server-installation.jpeg" alt="live-server" width="60%">
+
+
+https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer
+
+ <video src="./docs/videos/run-live-server.mov" controls width="60%">
+</video>
