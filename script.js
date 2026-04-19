@@ -35,6 +35,11 @@ const gridSize = 20;
 let snake = [{ x: 10, y: 10 }];
 
 /**
+ * Định nghĩa biến cho hướng di chuyển của rắn, ban đầu là 'right' (đi sang phải)
+ */
+let direction = 'right';
+
+/**
  * Định nghĩa biến cho thức ăn
  */
 let food = generateFood();
@@ -106,7 +111,7 @@ function generateFood() {
  * Vẽ thức ăn
  */
 function drawFood() {
-    if (startGame == false) {
+    if (gameStarted == false) {
       return;
     }
 
@@ -347,7 +352,7 @@ function handleKeyPress(event) {
   /**
    * Nếu game đã bắt đầu, chúng ta sẽ kiểm tra phím nào được nhấn và cập nhật hướng di chuyển của rắn tương ứng.
    */
-  if (startGame === true) {
+  if (gameStarted === true) {
     switch (event.key) {
       case 'ArrowUp':
         direction = 'up';
