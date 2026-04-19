@@ -132,24 +132,61 @@ function drawFood() {
  * Tăng tốc độ của game khi rắn ăn thức ăn
  */
 function increaseSpeed() {
-  if (gameSpeedDelay < 150) {
+  if (gameSpeedDelay > 150) {
     gameSpeedDelay -= 5;
-  } else if (gameSpeedDelay < 100) {
+  } else if (gameSpeedDelay > 100) {
     gameSpeedDelay -= 3;
-  } else if (gameSpeedDelay < 50) {
+  } else if (gameSpeedDelay > 50) {
     gameSpeedDelay -= 2;
-  } else if (gameSpeedDelay < 25) {
+  } else if (gameSpeedDelay > 25) {
     gameSpeedDelay -= 1;
   }
 }
 
 /**
- * Logic di chuyển của rắn
+ * Logic di chuyển của rắn 
  */
 function moveSnake() {
-  console.log('Moving snake...');
-}
+  // 1. Lấy tọa độ của đầu rắn hiện tại (copy ra để không đè mảng gốc)
+  const head = { ...snake[0] };
 
+  // 2. Tính toán tọa độ cái đầu mới tiến tới 1 ô dựa theo hướng đi
+  switch (direction) {
+    case 'up':
+      head.y--;
+      break;
+    case 'down':
+      head.y++;
+      break;
+    case 'left':
+      head.x--;
+      break;
+    case 'right':
+      head.x++;
+      break;
+  }
+
+  // 3. Gắn cái đầu mới này vô phía trước con rắn
+  snake.unshift(head);
+
+  // 4. Kiểm tra xem cái đầu mới có đập trúng cục mồi không?
+  if (head.x === food.x && head.y === food.y) {
+    // NẾU ĂN TRÚNG MỒI:
+    food = generateFood(); // Tạo cục mồi mới
+    increaseSpeed();       // Tăng tốc độ game lên
+
+    // Reset lại vòng lặp game để nó chạy theo tốc độ mới
+    clearInterval(gameInterval);
+    gameInterval = setInterval(() => {
+      moveSnake();
+      checkCollision();
+      draw();
+    }, gameSpeedDelay);
+  } else {
+    // NẾU KHÔNG ĂN MỒI: Cắt bớt cái đuôi cũ đi để rắn di chuyển tới (không bị dài ra)
+    snake.pop();
+  }
+}
 /**
  * Cập nhật điểm số và high score khi rắn ăn thức ăn hoặc khi game kết thúc
  */
