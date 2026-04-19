@@ -84,3 +84,7 @@ https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer
 
  <video src="./docs/videos/run-live-server.mov" controls width="60%">
 </video>
+
+## Truy cập vào đường link bên dưới để trải nghiệm thử snake game
+
+https://xxdanielngoxx.github.io/uit-snake/
